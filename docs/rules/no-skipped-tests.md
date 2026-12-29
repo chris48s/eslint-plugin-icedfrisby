@@ -18,6 +18,8 @@ Examples of **incorrect** code for this rule:
 ```js
 frisby.create('test').skip()
 
+frisby.create('test')['skip']()
+
 t.create('test').skip()
 
 t.create('test')
