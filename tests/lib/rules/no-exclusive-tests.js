@@ -10,6 +10,9 @@ ruleTester.run("no-exclusive-tests", rule, {
     "t.create('test').get('/foo/bar').expectBadge({ key: 'value' })",
     "t.create('test').get('/foo/bar').expectBadge({ key: 'value' }).skip()",
     "frisby.only()",
+    "frisby['only']()",
+    "frisby.create('test')[only]()",
+    "frisby[create]('test').only()",
     "frisby.create('only')",
     "describe().only()",
     "it().only()",
@@ -21,6 +24,14 @@ ruleTester.run("no-exclusive-tests", rule, {
   invalid: [
     {
       code: "frisby.create('test').only()",
+      errors: [{ messageId: "unexpectedExclusive" }],
+    },
+    {
+      code: "frisby.create('test')['only']()",
+      errors: [{ messageId: "unexpectedExclusive" }],
+    },
+    {
+      code: "frisby['create']('test').get('/foo/bar').only()",
       errors: [{ messageId: "unexpectedExclusive" }],
     },
     {
