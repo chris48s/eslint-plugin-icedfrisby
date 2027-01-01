@@ -21,6 +21,8 @@ Examples of **incorrect** code for this rule:
 ```js
 frisby.create('test').only()
 
+frisby.create('test')['only']()
+
 t.create('test').only()
 
 t.create('test')
