@@ -1,5 +1,17 @@
 # Changelog
 
+## 📦 0.4.0
+
+* `no-exclusive-tests` now fails on
+    ```js
+    frisby.create('test')['only']()
+    ```
+* `no-skipped-tests` now fails on
+    ```js
+    frisby.create('test')['skip']()
+    ```
+* Tested on node 26
+
 ## 📦 0.3.0
 
 * Upgrade for compatibility with ESLint 10.x
